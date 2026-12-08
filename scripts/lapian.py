@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""rea-video 拉片工具：把一条视频拆成 切点 / 联系表 / 台词 / 响度 / 拉片表骨架。
+"""lapian 拉片工具：把一条视频拆成 切点 / 联系表 / 台词 / 响度 / 拉片表骨架。
 
 用法：
-  python rea.py all   VIDEO --out WORKDIR [--lang zh] [--model small] [--threshold 0.3]
-  python rea.py probe VIDEO --out WORKDIR
-  python rea.py shots VIDEO --out WORKDIR [--threshold 0.3] [--min-shot 0.35]
-  python rea.py sheet VIDEO --out WORKDIR [--cols 4 --rows 3]
-  python rea.py asr   VIDEO --out WORKDIR [--lang zh] [--model small]
-  python rea.py audio VIDEO --out WORKDIR
-  python rea.py timeline    --out WORKDIR
+  python lapian.py all   VIDEO --out WORKDIR [--lang zh] [--model small] [--threshold 0.3]
+  python lapian.py probe VIDEO --out WORKDIR
+  python lapian.py shots VIDEO --out WORKDIR [--threshold 0.3] [--min-shot 0.35]
+  python lapian.py sheet VIDEO --out WORKDIR [--cols 4 --rows 3]
+  python lapian.py asr   VIDEO --out WORKDIR [--lang zh] [--model small]
+  python lapian.py audio VIDEO --out WORKDIR
+  python lapian.py timeline    --out WORKDIR
 
 依赖：ffmpeg / ffprobe 在 PATH 里；Python 3.9+；Pillow、numpy；
 台词转写需要 faster-whisper（pip install faster-whisper），没有就跳过这一步。
@@ -434,7 +434,7 @@ def timeline(out: Path) -> Path | None:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(description="rea-video 拉片工具")
+    ap = argparse.ArgumentParser(description="lapian 拉片工具")
     ap.add_argument("cmd", choices=["all", "probe", "shots", "sheet", "asr", "audio", "charts", "timeline"])
     ap.add_argument("video", nargs="?", type=Path)
     ap.add_argument("--out", type=Path, required=True, help="工作目录，所有结果写在这里")

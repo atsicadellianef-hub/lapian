@@ -1,11 +1,11 @@
 ---
-name: rea-video
-description: 复刻改编军师——把任何一条视频拉片拆透，再复刻或改编成自己的剧本和视频提示词。按导演的方式逐镜拆解：景别、机位、运镜、表演、光影；把台词逐句还原到时间轴，量出剪辑节奏，听出配乐和声音设计；提炼这条视频能火的机制。最后按需要输出拉片报告、剧本还原、改编剧本、Seedance 等视频模型的分段提示词，或者一套可复用的爆款模板。用户说"复刻这个视频""拉片""拆解这条视频""反推剧本""把这条改成我的角色""学一下这个视频的剪辑/配乐/镜头""做一条一样的提示词""这条为什么火"，或者丢来一个视频文件、抖音/B站/YouTube 链接要求学习、仿写、改编时使用。Also use for "replicate / break down / reverse-engineer this video", shot list, script extraction, editing rhythm or music analysis, remake prompts.
+name: lapian
+description: 拉片·复刻改编军师——把任何一条视频拉片拆透，再复刻或改编成自己的剧本和视频提示词。按导演的方式逐镜拆解：景别、机位、运镜、表演、光影；把台词逐句还原到时间轴，量出剪辑节奏，听出配乐和声音设计；提炼这条视频能火的机制。最后按需要输出拉片报告、剧本还原、改编剧本、Seedance 等视频模型的分段提示词，或者一套可复用的爆款模板。用户说"复刻这个视频""拉片""拆解这条视频""反推剧本""把这条改成我的角色""学一下这个视频的剪辑/配乐/镜头""做一条一样的提示词""这条为什么火"，或者丢来一个视频文件、抖音/B站/YouTube 链接要求学习、仿写、改编时使用。Also use for "replicate / break down / reverse-engineer this video", shot list, script extraction, editing rhythm or music analysis, remake prompts.
 ---
 
-# rea-video：复刻改编军师
+# lapian（拉片）：复刻改编军师
 
-**Rea = Replicate 复刻 · Examine 拆解 · Adapt 改编。**
+**拆到每一刀 → 提炼机制 → 换皮改编 → 出剧本和提示词。**
 
 把一条视频当成教材，按导演拉片的标准拆到每一刀，再决定是逐句复刻用来学习，还是只留下机制、换成自己的人物和故事。
 
@@ -22,7 +22,7 @@ description: 复刻改编军师——把任何一条视频拉片拆透，再复�
 本地文件直接跑。如果给的是链接，先用当前环境里可用的下载工具（例如 yt-dlp，或平台专用的下载技能）存到本地，并遵守平台规则。
 
 ```bash
-python scripts/rea.py all <视频路径> --out <工作目录> --model small
+python scripts/lapian.py all <视频路径> --out <工作目录> --model small
 # 台词要求高时用 --model large-v3；切点太多或太少，用 --threshold 调（0.2~0.4）
 ```
 
@@ -97,3 +97,7 @@ python scripts/rea.py all <视频路径> --out <工作目录> --model small
 - [ ] 改编稿里还有没有原作的人名、专属台词和独特设定？
 - [ ] 提示词符合"三不"和用户给的分段要求吗？
 - [ ] 数据（镜长、语速、响度）写的是实测值吗？
+
+## 可选：配合 rea-video 做制作方式取证
+
+如果用户还要判断「这条是实拍、AI 生成还是代码渲染」、分离人声/配乐/音效、提取字幕花字贴纸，而环境里装了 [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video)（`rea-video --help` 可用），可以先用它跑 `rea-video decompose`，再把它产出的 `video/timeline.md`、`video/rhythm.md`、`shots/` 当作第 1 步的输入，按本技能第 2–4 步做导演级拉片和改编。没装就只用 `scripts/lapian.py`，不影响本技能的任何功能。
